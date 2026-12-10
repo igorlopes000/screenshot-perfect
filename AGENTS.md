@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Presentation architecture
+- Keep literal proposal content in a browser-safe central deck registry, separate from rendering, so commercial values can be tested directly.
+- Use one ScaledSlide at a fixed 1920×1080 desktop resolution and a native scrolling mobile layout, so projected typography and mobile readability are both preserved.
+- Keep the current slide in the route search parameter with replacement navigation, so shared links and refresh preserve the audience position without filling browser history.
+- Store all presentation styling and semantic palette in src/styles.css; keep generated photography in CDN asset pointers and apply HTML content above a single overlay.
