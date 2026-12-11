@@ -30,7 +30,7 @@ export const timeline = [
   { label: 'Páscoa', dates: '22 a 28/03/2027', description: 'Mídia intensificada na semana da celebração', days: 7 },
 ];
 export const slides: SlideData[] = [
-  { kind: 'cover', title: 'Páscoa Lacta 2027', subtitle: 'Uma celebração mais perto de quem importa.' },
+  { kind: 'cover', title: 'Páscoa Lacta 2027', subtitle: 'Uma celebração mais perto de quem importa. — Igor' },
   { kind: 'timeline', title: 'Uma Páscoa que começa antes', subtitle: 'Da descoberta à semana da celebração.' },
   { kind: 'journey', title: 'A Páscoa mora perto', subtitle: 'O Market4U coloca o chocolate no caminho do shopper, da entrada no app ao momento da compra.' },
   { kind: 'media', title: 'Páscoa', subtitle: '22 a 28 de março de 2027', rows: easterRows },
