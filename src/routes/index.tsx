@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Maximize, Minimize } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ScaledSlide, Slide } from '@/components/slides/slide';
 import { clampSlide, slides } from '@/lib/deck';
+import { slideImages } from '@/lib/slide-images';
 
 export const Route = createFileRoute('/')({
   validateSearch: (search: Record<string, unknown>) => ({ slide: clampSlide((Number(search['slide']) || 1) - 1) + 1 }),
@@ -55,7 +56,7 @@ function Index() {
   if (!data) return null;
   return <main className={`presentation ${fullscreen ? 'is-fullscreen' : ''}`}>
     <div className="presentation-viewport" ref={viewport} onTouchStart={event => { const point = event.touches[0]; if (point) touch.current = { x: point.clientX, y: point.clientY }; }} onTouchEnd={event => { const point = event.changedTouches[0]; const start = touch.current; touch.current = null; if (!point || !start) return; const dx = point.clientX - start.x; const dy = point.clientY - start.y; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(current + (dx < 0 ? 1 : -1)); }}>
-      <ScaledSlide><Slide data={data} index={current} /></ScaledSlide>
+      <ScaledSlide><Slide data={data} index={current} image={slideImages[current]} /></ScaledSlide>
     </div>
     <nav className="presentation-navigation" aria-label="Navegação da apresentação">
       <div className="navigation-brand">Market4U <span>×</span> Lacta</div>

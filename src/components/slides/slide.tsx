@@ -3,7 +3,7 @@ import { investments, timeline, type SlideData } from '@/lib/deck';
 
 export function ScaledSlide({ children }: { children: ReactNode }) {
   const container = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(1);
+  const [scale, setScale] = useState<number | null>(null);
   useEffect(() => {
     const element = container.current;
     if (!element) return;
@@ -13,12 +13,12 @@ export function ScaledSlide({ children }: { children: ReactNode }) {
     observer.observe(element);
     return () => observer.disconnect();
   }, []);
-  return <div className="slide-stage" ref={container}><div className="scaled-slide" style={{ transform: `scale(${scale})` }}>{children}</div></div>;
+  return <div className="slide-stage" ref={container}><div className="scaled-slide" style={{ transform: `scale(${scale ?? 1})`, visibility: scale === null ? "hidden" : "visible" }}>{children}</div></div>;
 }
 
-export function Slide({ data, index, image }: { data: SlideData; index: number; image?: string }) {
+export function Slide({ data, index, image }: { data: SlideData; index: number; image?: string | undefined }) {
   return <article className={`slide-content slide-${data.kind}`} aria-label={`Slide ${index + 1}: ${data.title}`}>
-    {image && <img className="slide-photo" src={image} alt="" draggable={false} />}
+    {image && <img key={image} className="slide-photo" src={image} alt="" draggable={false} width={2048} height={1152} fetchPriority="high" />}
     <div className="slide-overlay" />
     <div className="slide-topline"><span>Market4U <span className="partnership-cross">×</span> Lacta</span><span>PÁSCOA 2027</span></div>
     <div className="slide-body-area">
